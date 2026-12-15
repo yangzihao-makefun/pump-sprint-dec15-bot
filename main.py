@@ -18,6 +18,33 @@ Revision: crowd-exit waits 120 slots so one noisy
 batch cannot shake the bot out of a fresh position.
 """
 
+# Why these numbers, Dec 15 edition:
+# - Ten trades and seven wallets: a six-hour sprint
+#   still needs a crowd, not one whale painting tape.
+# - Three-to-one buy flow: yesterday two-to-eight
+#   let distribution masquerade as demand too often.
+# - Climb band 1.18 to 2.3: below it nothing has
+#   proved itself, above it the easy money is gone
+#   and the bot would be exit liquidity for earlier
+#   buyers who already doubled their paper stack.
+# - Curve between 6 and 48 SOL: under 6 the book is
+#   too thin to leave, over 48 the sprint is late.
+# - Ticket capped at 0.24 SOL and 0.7 percent of
+#   the curve, so one bad mint cannot sink the run
+#   and slippage stays a cost, not the whole trade.
+# - Take profit at +32 percent, stop at -20: in a
+#   six-hour replay, banking a third beats hoping
+#   for a graduation that may never print, while a
+#   fifth down is the market voting clearly enough.
+# - Crowd exit only after 120 slots and only when
+#   sellers outspend buyers 1.4 to 1 with the price
+#   back under +2 percent: noise gets ignored, a
+#   real exit door gets used before it shuts.
+# - Three seats, not four: concentration the bot
+#   can actually watch, exits it can actually fill.
+# - Late relaxation after seq 18000 with fewer than
+#   fourteen trades: idle cash scores zero, so the
+#   bar drops to seven trades, five wallets, 2.2x.
 import json
 import sys
 from collections import deque
